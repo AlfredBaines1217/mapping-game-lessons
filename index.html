@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Lesson 1</title>
+  <style>
+    #map {
+      width: 400px;
+      height: 300px;
+      background: #e8e2d0;
+      position: relative;
+    }
+    .dot {
+      width: 10px;
+      height: 10px;
+      background: crimson;
+      border-radius: 50%;
+      position: absolute;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+  <h1>Click the map</h1>
+  <div id="map"></div>
+  <p id="count">0 points</p>
+
+  <script>
+    const map = document.getElementById("map");
+    const points = [];
+
+    map.addEventListener("click", function (event) {
+      points.push({ x: event.offsetX, y: event.offsetY });
+
+      const dot = document.createElement("div");
+      dot.className = "dot";
+      dot.style.left = event.offsetX + "px";
+      dot.style.top = event.offsetY + "px";
+      map.appendChild(dot);
+
+      document.getElementById("count").textContent = points.length + " points";
+      console.log(points);
+    });
+  </script>
+</body>
+</html>
