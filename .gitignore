@@ -3,3 +3,9 @@ node_modules/
 .env*
 !.env.example
 notes.txt
+
+# Raw source data (large; re-downloadable; see scripts/ and README)
+data/
+
+# Python virtual environment (rebuilt from requirements.txt)
+.venv/
