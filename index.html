@@ -1,45 +1,55 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <title>Lesson 1</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mount Everest, Nepal · Structural mapping game</title>
   <style>
-    #map {
-      width: 400px;
-      height: 300px;
-      background: #e8e2d0;
-      position: relative;
+    body {
+      margin: 0 auto;
+      max-width: 1000px;
+      padding: 1rem;
+      font-family: system-ui, sans-serif;
+      color: #222;
     }
-    .dot {
-      width: 10px;
-      height: 10px;
-      background: crimson;
-      border-radius: 50%;
-      position: absolute;
-      pointer-events: none;
+    h1 {
+      margin-bottom: 0.25rem;
+    }
+    .subtitle {
+      margin-top: 0;
+      color: #555;
+    }
+    figure {
+      margin: 0;
+    }
+    figure img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+    footer {
+      margin-top: 1.5rem;
+      font-size: 0.8rem;
+      color: #555;
     }
   </style>
 </head>
 <body>
-  <h1>Click the map</h1>
-  <div id="map"></div>
-  <p id="count">0 points</p>
+  <header>
+    <h1>Mount Everest, Nepal</h1>
+    <p class="subtitle">30 × 30 km centred on the summit · north is up · sun from the north-east, 45° high</p>
+  </header>
 
-  <script>
-    const map = document.getElementById("map");
-    const points = [];
+  <main>
+    <figure>
+      <img src="images/everest-hillshade.png" width="1000" height="1000"
+           alt="Greyscale hillshade of the Everest region: steep ridges, deep shadows and glacier-filled valleys.">
+    </figure>
+  </main>
 
-    map.addEventListener("click", function (event) {
-      points.push({ x: event.offsetX, y: event.offsetY });
-
-      const dot = document.createElement("div");
-      dot.className = "dot";
-      dot.style.left = event.offsetX + "px";
-      dot.style.top = event.offsetY + "px";
-      map.appendChild(dot);
-
-      document.getElementById("count").textContent = points.length + " points";
-      console.log(points);
-    });
-  </script>
+  <footer>
+    <p>Hillshade produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.</p>
+    <p>The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30.</p>
+  </footer>
 </body>
 </html>
