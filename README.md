@@ -1,5 +1,7 @@
 # Online Mapping Game
 
+**Live site:** https://alfredbaines1217.github.io/mapping-game-lessons/
+
 A daily structural-mapping puzzle for geologists. Each day you get a new area on a
 hillshade map, on which you trace the faults, folds and bedding you can see, and then compare
 your interpretation with other players' maps and a reference map.
@@ -11,12 +13,13 @@ not the end goal.
 ## Status
 
 Early days. `index.html` shows one hillshade (Mount Everest) and a title.
-Nothing is deployed yet. The earlier click-to-drop-points prototype is in the
-history at tag `m0`.
+It is deployed with GitHub Pages: every merge into `main` republishes the live site
+(decision D11). The earlier click-to-drop-points prototype is in the history at tag `m0`.
 
 ## Running it
 
-No build step or install is needed yet. Open `index.html` in a browser.
+No build step or install is needed yet. Open `index.html` in a browser, or visit the
+live site above.
 
 ## Making the hillshade image
 
