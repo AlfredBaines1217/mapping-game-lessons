@@ -13,7 +13,8 @@ flowchart LR
   end
 
   repo["GitHub repo<br/>(public)"]
-  ci["gitleaks CI<br/>(every push / PR)"]
+  ci["gitleaks CI<br/>(PRs and pushes to main)"]
+  bot["Dependabot<br/>(weekly)"]
   build["Pages build<br/>(Jekyll → artifact)"]
   cdn["Pages CDN"]
   browser["Player's browser"]
@@ -23,6 +24,7 @@ flowchart LR
   py -- "writes PNG" --> files
   files -- "git push (SSH)" --> repo
   repo --> ci
+  bot -- "opens PRs (action updates)" --> repo
   repo -- "merge to main" --> build
   build -- "publish" --> cdn
   cdn -- "HTTPS" --> browser
@@ -31,6 +33,6 @@ flowchart LR
 ## Reading the map
 
 - Arrows are flows: a download, a push, a build or a request.
-- Outside systems (Copernicus, GitHub's internals) are single boxes; their insides aren't ours to map.
+- Outside systems (Copernicus, Dependabot, GitHub's internals) are single boxes; their insides aren't ours to map.
 - Trust boundary: everything the CDN serves is public. `data/raw/` and `.env` never leave the Mac.
 - This map mixes the runtime view (CDN → browser) and the build/deploy view (everything before). Split them when a backend arrives (M5).
