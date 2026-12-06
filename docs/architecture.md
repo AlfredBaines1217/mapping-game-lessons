@@ -13,7 +13,7 @@ flowchart LR
   end
 
   repo["GitHub repo<br/>(public)"]
-  ci["gitleaks CI<br/>(PRs and pushes to main)"]
+  ci["gitleaks CI<br/>(every push and PR)"]
   bot["Dependabot<br/>(weekly)"]
   build["Pages build<br/>(Jekyll → artifact)"]
   cdn["Pages CDN"]
