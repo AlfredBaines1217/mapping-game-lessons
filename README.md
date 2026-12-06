@@ -72,8 +72,10 @@ image made from it must carry these two notices (they are in the page footer):
 index.html          the page
 images/             images the page shows (generated; see above)
 scripts/            scripts that make those images
+docs/               architecture map (Mermaid; update it in any PR that changes it)
 requirements.txt    Python packages the scripts need
 .github/workflows/  CI: gitleaks secret scan on every push and pull request
+.github/pull_request_template.md  checklist every PR starts from
 .env.example        template for local settings (copy to .env, never commit .env)
 ```
 
