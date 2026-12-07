@@ -9,3 +9,6 @@ data/
 
 # Python virtual environment (rebuilt from requirements.txt)
 .venv/
+
+# Local backup of the Claude project docs (private; never commit; D19)
+planning/
