@@ -19,6 +19,10 @@
       margin-top: 0;
       color: #555;
     }
+    .summary h2 {
+      margin-top: 0;
+      font-size: 1.25rem;
+    }
     figure {
       margin: 0;
     }
@@ -32,6 +36,25 @@
       font-size: 0.8rem;
       color: #555;
     }
+
+    /* Wide screens: map on the left, summary on the right.
+       Below 48em the map would be squeezed to ~400px, so phones and
+       narrow windows keep normal flow (summary stacked above the map). */
+    @media (min-width: 48em) {
+      main {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 18rem;
+        grid-template-areas: "map summary";
+        gap: 1.5rem;
+        align-items: start;
+      }
+      .map {
+        grid-area: map;
+      }
+      .summary {
+        grid-area: summary;
+      }
+    }
   </style>
 </head>
 <body>
@@ -41,7 +64,13 @@
   </header>
 
   <main>
-    <figure>
+    <section class="summary" aria-labelledby="summary-title">
+      <h2 id="summary-title">About this area</h2>
+      <!-- Placeholder text: replace with the real site summary (3 to 5 sentences). -->
+      <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore.</p>
+    </section>
+
+    <figure class="map">
       <img src="images/everest-hillshade.png" width="1000" height="1000"
            alt="Greyscale hillshade of the Everest region: steep ridges, deep shadows and glacier-filled valleys.">
     </figure>
